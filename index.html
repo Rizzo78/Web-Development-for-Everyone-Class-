@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Rizzo's Site</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Header with site title and simple navigation -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <h1 class="site-title">Rizzo's Site</h1>
+      <nav class="site-nav">
+        <a href="#bio">Bio</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Future Projects</a>
+        <a href="#favorites">Favorites</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Profile card: replace the image at img/profile.jpg -->
+    <section class="profile-card">
+      <img src="img/image0 (4).jpeg" alt="Your photo" class="profile-photo">
+      <div class="profile-info">
+        <h2>Samuel Rizzo</h2>
+        <p class="tagline">Aspiring web developer learning HTML & CSS in college. I plan to use my web development skills to build useful and engaging websites.</p>
+        <p class="contact">Email: <a href="mailto:samuel.rizzo@lousisana.edu">samuel.rizzo@lousisana.edu</a></p>
+      </div>
+    </section>
+
+    <!-- Bio section -->
+    <section id="bio" class="section">
+      <h3>Bio</h3>
+      <p> I am Samuel Rizzo, a senior at the University of Louisiana at Lafayette. I grew up in the Boy Scouts of America earning the rank of Eagle Scout gaining practical survival skills and an environmentally focused mind set. I apply this mind set in my work as a Traveling/On Campus missionary through the Open Door church and Chi Alpha Christian fellowship. Through these organizations I have engaged, served, and designed experiences around the globe. I have shown my leadership and patience through leading a VBS in Alaska, I showed my giving and inviting nature on a college campus in Germany, and I have shown my strength and reliance in the forest of Naha Mexico building a church for the natives of Agua Dulce.
+</p>
+    </section>
+
+    <!-- Skills section -->
+    <section id="skills" class="section">
+      <h3>Skills</h3>
+      <ul class="skills-list">
+        <li>
+          <span class="skill-icon"><img src="img/HTML5_logo.png" alt="HTML5 logo"></span>
+          <span>HTML</span>
+        </li>
+        <li>
+          <span class="skill-icon"><img src="img/css3-logo-png-transparent.png" alt="CSS3 logo"></span>
+          <span>CSS</span>
+        </li>
+        <li>
+          <span class="skill-icon"><img src="img/javascript Logo.webp" alt="JavaScript logo"></span>
+          <span>JavaScript</span>
+        </li>
+        <li>
+          <span class="skill-icon"><img src="img/unity-69-logo-png-transparent.png" alt="Unity logo"></span>
+          <span>Unity</span>
+        </li>
+        <li>
+          <span class="skill-icon"><img src="img/Blender_logo_no_text.svg.png" alt="Blender logo"></span>
+          <span>Blender</span>
+        </li>
+      </ul>
+    </section>
+
+    <!-- Future projects section -->
+    <section id="projects" class="section">
+      <h3>Future Projects</h3>
+      <ul class="projects-list">
+        <li>Portfolio website</li>
+        <li>Todo app with localStorage</li>
+        <li>Indie game using HTML/CSS/JS</li>
+      </ul>
+    </section>
+
+    <!-- Favorites with tabbed Games / Movies -->
+    <section id="favorites" class="section">
+      <h3>Favorites</h3>
+      <div class="tabs">
+        <button class="tab-btn active" data-tab="games">Games</button>
+        <button class="tab-btn" data-tab="movies">Movies</button>
+      </div>
+
+      <div class="tab-panels">
+        <div id="games" class="tab-panel active">
+          <ul class="favorites-list">
+            <li>
+              <img src="img/super-smash-bros-bultimate.900x.jpg" alt="Smash Bros Ultimate">
+              <span class="item-label">Smash Bros Ultimate</span>
+            </li>
+            <li>
+              <img src="img/Ori.jpg" alt="Ori and the Blind Forest">
+              <span class="item-label">Ori and the Blind Forest</span>
+            </li>
+            <li>
+              <img src="img/Hollow Knight Square.jpg" alt="Hollow Knight">
+              <span class="item-label">Hollow Knight</span>
+            </li>
+            <li>
+              <img src="img/Blood Borne.jpg" alt="Bloodborne">
+              <span class="item-label">Bloodborne</span>
+            </li>
+            <li>
+              <img src="img/Mario Odyssey.jpg" alt="Mario Odyssey">
+              <span class="item-label">Mario Odyssey</span>
+            </li>
+          </ul>
+        </div>
+
+        <div id="movies" class="tab-panel">
+          <ul class="favorites-list">
+            <li>
+              <img src="img/Spiderman Into.jpg" alt="Spider-man: Into the Spider-verse">
+              <span class="item-label">Spider-man: Into the Spider-verse</span>
+            </li>
+            <li>
+              <img src="img/Asteroid city.jpg" alt="Asteroid City">
+              <span class="item-label">Asteroid City</span>
+            </li>
+            <li>
+              <img src="img/Look-Back-Movie-Poster.jpg" alt="LookBack">
+              <span class="item-label">LookBack</span>
+            </li>
+            <li>
+              <img src="img/The Cabin the woods.jpg" alt="Cabin in the Woods">
+              <span class="item-label">Cabin in the Woods</span>
+            </li>
+            <li>
+              <img src="img/Hundreds of Beavers.jpg" alt="Hundreds of Beavers">
+              <span class="item-label">Hundreds of Beavers</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>&copy; <span id="year"></span> Samuel Rizzo — Built for web development class</p>
+    </div>
+  </footer>
+
+  <script>
+    // Simple script to set current year in footer
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+  <script>
+    // Tabs for Favorites
+    document.addEventListener('DOMContentLoaded', function () {
+      const buttons = document.querySelectorAll('.tab-btn');
+      const panels = document.querySelectorAll('.tab-panel');
+
+      function setActive(tabName) {
+        buttons.forEach(b => b.classList.toggle('active', b.dataset.tab === tabName));
+        panels.forEach(p => p.classList.toggle('active', p.id === tabName));
+      }
+
+      buttons.forEach(btn => {
+        btn.addEventListener('click', () => setActive(btn.dataset.tab));
+      });
+    });
+  </script>
+</body>
+</html>
