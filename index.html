@@ -2,24 +2,37 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <title>Rizzo's Site</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Samuel Rizzo's portfolio website showcasing web development skills, projects, and personal interests. Aspiring developer learning HTML, CSS, and JavaScript.">
+  <meta name="keywords" content="Samuel Rizzo, web developer, HTML, CSS, JavaScript, portfolio, NASA Space Explorer, Charity Water Game, Unity, Blender">
+  <meta name="author" content="Samuel Rizzo">
+  <!-- Open Graph for social sharing -->
+  <meta property="og:title" content="Samuel Rizzo - Aspiring Web Developer Portfolio">
+  <meta property="og:description" content="Portfolio of Samuel Rizzo, an aspiring web developer showcasing projects and skills.">
+  <meta property="og:image" content="./imgs/image0-4.jpeg">
+  <meta property="og:url" content="https://rizzo78.github.io/Web-Development-for-Everyone-Class-">
+  <meta property="og:type" content="website">
+  <title>Samuel Rizzo - Aspiring Web Developer Portfolio</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
+  <!-- Skip to main content link for accessibility -->
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
   <!-- Header with site title and simple navigation -->
   <header class="site-header">
     <div class="container header-inner">
-      <h1 class="site-title">Rizzo's Site</h1>
-      <nav class="site-nav">
+      <h1 class="site-title">Samuel Rizzo's Portfolio</h1>
+      <nav class="site-nav" aria-label="Main navigation">
         <a href="#bio">Bio</a>
         <a href="#skills">Skills</a>
-        <a href="#projects">Future Projects</a>
+        <a href="#projects">Projects</a>
         <a href="#favorites">Favorites</a>
       </nav>
     </div>
   </header>
 
-  <main class="container">
+  <main class="container" id="main-content">
     <!-- Profile card: replace the image at img/profile.jpg -->
     <section class="profile-card">
       <img src="./imgs/image0-4.jpeg" alt="Your photo" class="profile-photo">
@@ -66,24 +79,29 @@
 
     <!-- Future projects section -->
     <section id="projects" class="section">
-      <h3>Future Projects</h3>
+      <h3>Current Projects</h3>
       <ul class="projects-list">
-        <li>Portfolio website</li>
-        <li>Todo app with localStorage</li>
-        <li>Indie game using HTML/CSS/JS</li>
+        <li>
+          <img src="./imgs/NASA.png" alt="NASA Space Explorer Preview">
+          <a href="https://rizzo78.github.io/07-nasa-space-explorer/" target="_blank" rel="noopener">NASA Space Explorer</a>
+        </li>
+        <li>
+          <img src="./imgs/=Water.png" alt="Charity Water Game Preview">
+          <a href="https://rizzo78.github.io/Charitywatergame1/" target="_blank" rel="noopener">Charity Water Game</a>
+        </li>
       </ul>
     </section>
 
     <!-- Favorites with tabbed Games / Movies -->
     <section id="favorites" class="section">
       <h3>Favorites</h3>
-      <div class="tabs">
-        <button class="tab-btn active" data-tab="games">Games</button>
-        <button class="tab-btn" data-tab="movies">Movies</button>
+      <div class="tabs" role="tablist" aria-label="Favorites tabs">
+        <button class="tab-btn active" data-tab="games" role="tab" aria-selected="true" aria-controls="games" id="games-tab">Games</button>
+        <button class="tab-btn" data-tab="movies" role="tab" aria-selected="false" aria-controls="movies" id="movies-tab">Movies</button>
       </div>
 
       <div class="tab-panels">
-        <div id="games" class="tab-panel active">
+        <div id="games" class="tab-panel active" role="tabpanel" aria-labelledby="games-tab">
           <ul class="favorites-list">
             <li>
               <img src="./imgs/super-smash-bros-bultimate.900x.jpg" alt="Smash Bros Ultimate">
@@ -108,7 +126,7 @@
           </ul>
         </div>
 
-        <div id="movies" class="tab-panel">
+        <div id="movies" class="tab-panel" role="tabpanel" aria-labelledby="movies-tab">
           <ul class="favorites-list">
             <li>
               <img src="./imgs/Spiderman-Into.jpg" alt="Spider-man: Into the Spider-verse">
@@ -153,7 +171,11 @@
       const panels = document.querySelectorAll('.tab-panel');
 
       function setActive(tabName) {
-        buttons.forEach(b => b.classList.toggle('active', b.dataset.tab === tabName));
+        buttons.forEach(b => {
+          const isActive = b.dataset.tab === tabName;
+          b.classList.toggle('active', isActive);
+          b.setAttribute('aria-selected', isActive);
+        });
         panels.forEach(p => p.classList.toggle('active', p.id === tabName));
       }
 

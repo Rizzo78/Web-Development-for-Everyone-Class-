@@ -9,6 +9,22 @@
 	--gold: #d4af37;
 }
 
+/* Skip link for accessibility */
+.skip-link {
+	position: absolute;
+	top: -40px;
+	left: 6px;
+	background: var(--gold);
+	color: var(--bg);
+	padding: 8px;
+	text-decoration: none;
+	border-radius: 4px;
+	z-index: 100;
+}
+.skip-link:focus {
+	top: 6px;
+}
+
 * { box-sizing: border-box; }
 body {
 	font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, system-ui;
@@ -98,6 +114,15 @@ body {
 .skill-icon img { width: 100%; height: 100%; display: block; object-fit: contain; }
 .skills-list li span:nth-child(2) { color: #ffffff; }
 
+/* Projects list with previews */
+.projects-list { display: flex; flex-wrap: wrap; gap: 15px; padding-left: 0; margin: 8px 0; }
+.projects-list li { display: flex; align-items: center; gap: 15px; background: rgba(255,255,255,0.02); padding: 15px; border-radius: 12px; list-style: none; border: 1px solid rgba(255,255,255,0.03); transition: transform 200ms ease, box-shadow 200ms ease; }
+.projects-list li:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(0,0,0,0.3); }
+.projects-list li img { width: 120px; height: 80px; object-fit: cover; border-radius: 8px; border: 2px solid var(--accent); }
+.projects-list li a { color: var(--gold); text-decoration: none; font-weight: 600; font-size: 1.1rem; transition: color 200ms ease; }
+.projects-list li a:hover { color: #ffffff; }
+.projects-list li span { color: #ffffff; font-weight: 600; font-size: 1.1rem; }
+
 /* Favorites two-column layout using simple flex */
 .favorites-grid { display: flex; gap: 20px; }
 .favorites-grid > div { flex: 1; }
@@ -132,9 +157,10 @@ body {
 
 /* Tabs: simple styles for the Favorites tabs */
 .tabs { display: flex; gap: 12px; margin: 16px 0 20px 0; justify-content: center; align-items: center; }
-.tab-btn { background: transparent; color: #ffffff; border: 2px solid rgba(255,255,255,0.06); padding: 10px 16px; border-radius: 10px; cursor: pointer; font-size: 1rem; transition: all 160ms ease; }
-.tab-btn:hover { transform: translateY(-3px); background: rgba(255,255,255,0.03); }
-.tab-btn.active { background: linear-gradient(90deg, rgba(196,30,58,0.12), rgba(196,30,58,0.08)); border-color: rgba(196,30,58,0.9); color: var(--gold); box-shadow: 0 6px 18px rgba(196,30,58,0.08); }
+.tab-btn { background: transparent; color: #ffffff; border: none; padding: 12px 20px; border-radius: 0; cursor: pointer; font-size: 1rem; transition: all 200ms ease; position: relative; }
+.tab-btn:hover { color: var(--gold); transform: translateY(-1px); }
+.tab-btn.active { color: var(--gold); }
+.tab-btn.active::after { content: ''; position: absolute; bottom: 0; left: 0; width: 100%; height: 3px; background: var(--accent); border-radius: 2px 2px 0 0; }
 .tab-panels { margin-top: 12px; }
 /* Animated tab panels: fade + slight slide
 	 Use max-height trick so panels can transition smoothly without JS timers */
@@ -166,11 +192,14 @@ body {
 	.favorites-grid { flex-direction: column; }
 	.header-inner { flex-direction: column; gap: 8px; }
 	.tabs { gap: 8px; }
-	.tab-btn { padding: 8px 12px; font-size: 0.95rem; }
+	.tab-btn { padding: 10px 16px; font-size: 0.95rem; }
 	.favorites-grid { gap: 12px; }
 	.favorites-list li img { width: 56px; height: 56px; min-width: 56px; flex: 0 0 56px; }
 	.site-title { font-size: 1.05rem; }
 	.container { padding: 12px; }
+	.projects-list { flex-direction: column; }
+	.projects-list li { flex-direction: column; text-align: center; gap: 10px; }
+	.projects-list li img { width: 100%; height: auto; max-height: 80px; }
 }
 
 /* End of CSS */
